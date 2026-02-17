@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Trash2,
   Minus,
@@ -62,7 +63,7 @@ function groupItemsByFarmer(cartItems: CartItem[]) {
 
 export default function CartDrawer() {
   const locale = useLocale() as "en" | "hi" | "mr";
-
+  const router = useRouter();
   const dispatch = useDispatch();
 
   const TotalAmount = useSelector((state: RootState) =>
@@ -85,42 +86,10 @@ export default function CartDrawer() {
       return;
     }
 
-    //     const groupedByFarmer = groupItemsByFarmer(cart);
-
-    //     // 3️⃣ Create orders per farmer
-    //     const orders = Object.entries(groupedByFarmer).map(([farmerId, items]) => ({
-    //       buyerId: user?.id,
-    //       farmerId,
-    //       items: items.items,
-    //       status: "pending",
-    //       hasPayment: false,
-    //       isDelivered: false,
-    //       isOutForDelivery: false,
-    //       totalAmount: items.totalAmount,
-    //       paymentId: "",
-    //       deliveryMode: deliveryMethod,
-    //       buyerInfo: {
-    //         buyerName: user?.fullName,
-    //         buyerMobile: "",
-    //         address: "buyerAddress",
-    //       },
-    //     }));
-
-    //       Object.entries(groupedByFarmer).map(([farmerId]) =>
-    // {
-    //           userId: farmerId.replace("fam_", "user_"),
-    //           message: `New Order Placed by Buyer ${user?.fullName}`,
-    //           title: "New Order Placed",
-    //           type: "order",
-    //         }
-    //       );
-    //       toast.success(
-    // 5️⃣ UX feedback
-    t("success.orderPlaced");
-
-    // 6️⃣ Clear cart after successful checkout
-
-    dispatch(clearCart());
+    toast.success(t("success.orderPlaced"));
+    
+    // Navigate to checkout page
+    router.push("/checkout");
   };
 
   /* ---------------- Empty State ---------------- */

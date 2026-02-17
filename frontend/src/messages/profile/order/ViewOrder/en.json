@@ -1,0 +1,45 @@
+{
+  "title": "Order Details",
+  "actions": {
+    "back": "Back to Orders",
+    "cancel": "Cancel Order",
+    "confirm": "Confirm Order"
+  },
+  "notFound": "Order not found",
+  "labels": {
+    "orderId": "Order ID",
+    "orderDate": "Order Date",
+    "delivery": "Delivery Mode",
+    "total": "Order Total",
+    "buyerName": "Buyer Name",
+    "phone": "Phone Number",
+    "address": "Delivery Address",
+    "farmerName": "Farmer/Seller Name",
+    "location": "Location",
+    "itemsTotal": "Items Total",
+    "deliveryFee": "Delivery Fee",
+    "finalTotal": "Final Total",
+    "paymentStatus": "Payment Status",
+    "paymentMethod": "Payment Method"
+  },
+  "sections": {
+    "orderItems": "Order Items",
+    "buyerInfo": "Buyer Information",
+    "sellerInfo": "Seller Information",
+    "yourInfo": "Your Information",
+    "orderSummary": "Order Summary",
+    "deliveryStatus": "Delivery Status"
+  },
+  "status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled"
+  },
+  "timeline": {
+    "orderPlaced": "Order Placed",
+    "orderConfirmed": "Order Confirmed",
+    "outForDelivery": "Out for Delivery",
+    "delivered": "Order Delivered",
+    "cancelled": "Order Cancelled"
+  }
+}

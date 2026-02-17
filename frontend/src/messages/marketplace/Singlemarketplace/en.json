@@ -21,6 +21,8 @@
   "alerts": {
     "added": "Added {count} unit(s) of \"{title}\" to cart",
     "buying": "Proceeding to checkout with {count} unit(s)",
+    "buyNowAdded": "Item added to cart. Redirecting to checkout...",
+    "insufficientStock": "Insufficient stock available. Please reduce quantity.",
     "shareUnsupported": "Share functionality not supported on this browser"
   },
   "notFound": {
@@ -33,7 +35,8 @@
     "saved": "Saved",
     "share": "Share",
     "addToCart": "Add to Cart",
-    "buyNow": "Buy Now"
+    "buyNow": "Buy Now",
+    "processing": "Processing..."
   },
   "stock": {
     "inStock": "In Stock"

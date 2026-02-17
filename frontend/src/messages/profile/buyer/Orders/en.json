@@ -1,0 +1,31 @@
+{
+  "title": "My Orders",
+  "subtitle": "Track and manage all your purchases from local sellers",
+  "empty": "No orders yet. Start exploring our marketplace to place your first order!",
+  "placeholders": {
+    "search": "Search by Order ID or Seller Name..."
+  },
+  "filters": {
+    "all": "All Orders",
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled"
+  },
+  "labels": {
+    "orderId": "Order ID",
+    "createdAt": "Order Date",
+    "seller": "Seller",
+    "delivery": "Delivery Mode",
+    "total": "Total Amount",
+    "status": "Status",
+    "items": "Items in Order"
+  },
+  "status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled"
+  },
+  "actions": {
+    "view": "View Order"
+  }
+}

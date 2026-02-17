@@ -1,0 +1,60 @@
+{
+  "title": "Checkout",
+  "subtitle": "Review your items and complete your purchase",
+  "items": {
+    "title": "Order Items"
+  },
+  "delivery": {
+    "title": "Delivery Method",
+    "farmerDelivery": "Delivery by Farmer",
+    "farmerDescription": "Get your order delivered at your doorstep by the farmer",
+    "buyerPickup": "Pickup from Farmer Location",
+    "buyerDescription": "Collect your order directly from the farmer",
+    "free": "Free"
+  },
+  "address": {
+    "title": "Delivery Address",
+    "houseName": "House/Building Name",
+    "houseNamePlaceholder": "Enter house or building name",
+    "road": "Road/Area/Landmark",
+    "roadPlaceholder": "Enter road, area, or landmark",
+    "village": "Village",
+    "villagePlaceholder": "Enter village name",
+    "taluka": "Taluka",
+    "talukaPlaceholder": "Enter taluka name",
+    "district": "District",
+    "districtPlaceholder": "Enter district name",
+    "state": "State",
+    "statePlaceholder": "Enter state name",
+    "phone": "Contact Number",
+    "phonePlaceholder": "10-digit mobile number"
+  },
+  "summary": {
+    "title": "Order Summary",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery Fee",
+    "tax": "Tax",
+    "free": "Free",
+    "total": "Total Amount",
+    "items": "Items",
+    "paymentMethod": "Payment Method"
+  },
+  "button": {
+    "placeOrder": "Place Order",
+    "processing": "Processing Order...",
+    "continueShopping": "Continue Shopping"
+  },
+  "info": {
+    "securePayment": "Your payment information is secured and encrypted"
+  },
+  "success": {
+    "title": "Order Placed Successfully!",
+    "message": "Your order has been created and is waiting for confirmation",
+    "redirecting": "Redirecting to your orders..."
+  },
+  "errors": {
+    "phoneRequired": "Please enter a valid 10-digit phone number",
+    "addressRequired": "Please fill in all required address fields",
+    "orderFailed": "Failed to create order"
+  }
+}

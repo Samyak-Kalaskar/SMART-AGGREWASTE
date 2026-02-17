@@ -1,0 +1,31 @@
+{
+  "title": "खरीदार विश्लेषण डैशबोर्ड",
+  "subtitle": "अपनी खरीद और बचत को ट्रैक करें",
+  "metrics": {
+    "totalPurchases": "कुल खरीद",
+    "completed": "पूर्ण",
+    "totalSpent": "कुल व्यय",
+    "onWaste": "अपशिष्ट उत्पादों पर",
+    "totalQuantity": "कुल मात्रा",
+    "purchased": "अपशिष्ट खरीदा गया",
+    "savings": "कुल बचत",
+    "discount": "बचाया गया"
+  },
+  "charts": {
+    "monthlyPurchases": "मासिक खरीद अवलोकन",
+    "wasteType": "अपशिष्ट प्रकार वितरण",
+    "spendingTrend": "व्यय की प्रवृत्ति",
+    "quantityTrend": "मात्रा की प्रवृत्ति"
+  },
+  "status": {
+    "active": "सक्रिय खरीद",
+    "activePurchase": "चल रहे खरीद आदेश",
+    "pending": "डिलीवरी लंबित",
+    "completed": "पूर्ण खरीद",
+    "completedPurchase": "कुल पूर्ण किए गए आदेश",
+    "completion": "पूर्णता दर",
+    "avgOrder": "औसत ऑर्डर मूल्य",
+    "averageValue": "प्रति खरीद आदेश",
+    "perOrder": "प्रति ऑर्डर"
+  }
+}

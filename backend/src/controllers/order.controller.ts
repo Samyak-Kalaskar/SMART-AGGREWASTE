@@ -5,75 +5,102 @@ import orderModel from "../models/order.model";
 import mongoose from "mongoose";
 
 export const addOrder = async (req: Request, res: Response) => {
-  const data = await req.body.data;
-  if (!data) {
-    throw new AppError("Waste data not found", 500);
-  }
-
-  if (!Array.isArray(data) || data.length === 0) {
-    throw new AppError("Order data not found", 500);
-  }
-
-  const createdOrders = [];
-
-  for (const frontendOrder of data) {
-    let totalAmount = 0;
-    const validatedItems = [];
-
-    for (const item of frontendOrder.items) {
-      const waste = await wasteModel.findById(item.prodId);
-
-      if (!waste) {
-        throw new AppError("Waste item not found", 404);
-      }
-
-      totalAmount += waste.price * item.quantity;
-
-      validatedItems.push({
-        prodId: waste._id,
-        title: waste.title,
-        wasteType: waste.wasteType,
-        wasteProduct: waste.wasteProduct,
-        moisture: waste.moisture,
-        quantity: item.quantity,
-        price: waste.price,
-        unit: waste.unit,
-        description: waste.description,
-        image: waste.imageUrl,
-        sellerInfo: {
-          seller: {
-            farmerId: waste.seller?.farmerId,
-            farmerName: waste.seller?.name,
-          },
-          address: waste.address,
-        },
-      });
+  try {
+    const data = req.body.data;
+    
+    if (!data) {
+      throw new AppError("Order data not found", 400);
     }
 
-    const order = await orderModel.create({
-      buyerId: frontendOrder.buyerId,
-      farmerId: frontendOrder.farmerId,
-      items: validatedItems,
-      totalAmount,
-      deliveryMode: frontendOrder.deliveryMode,
-      buyerInfo: frontendOrder.buyerInfo,
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new AppError("Order data must be a non-empty array", 400);
+    }
 
-      // backend controlled
-      status: "pending",
-      hasPayment: false,
-      isDelivered: false,
-      isOutForDelivery: false,
-      paymentId: "",
+    const createdOrders = [];
+
+    for (const frontendOrder of data) {
+      if (!frontendOrder.buyerId || !frontendOrder.farmerId) {
+        throw new AppError("buyerId and farmerId are required", 400);
+      }
+
+      if (!frontendOrder.items || !Array.isArray(frontendOrder.items) || frontendOrder.items.length === 0) {
+        throw new AppError("Order must contain items", 400);
+      }
+
+      let totalAmount = 0;
+      const validatedItems = [];
+
+      for (const item of frontendOrder.items) {
+        const waste = await wasteModel.findById(item.prodId);
+
+        if (!waste) {
+          throw new AppError(`Waste item not found: ${item.prodId}`, 404);
+        }
+
+        totalAmount += waste.price * item.quantity;
+
+        validatedItems.push({
+          prodId: waste._id,
+          title: waste.title || item.title,
+          wasteType: waste.wasteType,
+          wasteProduct: waste.wasteProduct,
+          moisture: waste.moisture,
+          quantity: item.quantity,
+          price: waste.price,
+          unit: waste.unit,
+          description: waste.description || item.description || { en: "", hi: "", mr: "" },
+          image: waste.imageUrl,
+          sellerInfo: {
+            seller: {
+              farmerId: waste.seller?.farmerId,
+              farmerName: waste.seller?.name,
+            },
+            address: waste.address,
+          },
+        });
+      }
+
+      if (!frontendOrder.buyerInfo || !frontendOrder.buyerInfo.address) {
+        throw new AppError("Buyer info with address is required", 400);
+      }
+
+      const order = await orderModel.create({
+        buyerId: frontendOrder.buyerId,
+        farmerId: frontendOrder.farmerId,
+        items: validatedItems,
+        totalAmount,
+        deliveryMode: frontendOrder.deliveryMode || "DELIVERYBYFARMER",
+        paymentMethod: frontendOrder.paymentMethod || "CASH",
+        buyerInfo: frontendOrder.buyerInfo,
+        status: "pending",
+        hasPayment: frontendOrder.hasPayment || false,
+        isDelivered: false,
+        isOutForDelivery: false,
+        paymentId: frontendOrder.paymentId || "",
+      });
+
+      createdOrders.push(order);
+    }
+
+    res.status(201).json({
+      message: "Order(s) placed successfully",
+      count: createdOrders.length,
+      orders: createdOrders,
     });
-
-    createdOrders.push(order);
+  } catch (error: any) {
+    if (error instanceof AppError) {
+      res.status(error.statusCode).json({
+        success: false,
+        message: error.message,
+      });
+    } else {
+      console.error("Order creation error:", error);
+      res.status(500).json({
+        success: false,
+        message: error.message || "Failed to create order",
+      });
+    }
   }
-
-  res.status(201).json({
-    message: "Order(s) placed successfully",
-    count: createdOrders.length,
-    orders: createdOrders,
-  });
 };
 
 export const confirmOrder = async (
@@ -180,11 +207,17 @@ export const cancelOrder = async (
   if (!orderId) {
     throw new AppError("Id not Provided", 500);
   }
-  await orderModel.findByIdAndUpdate(
+  
+  const updatedOrder = await orderModel.findByIdAndUpdate(
     orderId,
     { status: "cancelled" },
     { new: true },
   );
+
+  res.status(200).json({
+    message: "Order cancelled successfully",
+    order: updatedOrder,
+  });
 };
 
 export const confirmDelivery = async (req: Request, res: Response) => {
@@ -194,9 +227,16 @@ export const confirmDelivery = async (req: Request, res: Response) => {
     throw new AppError("Id not Provided", 500);
   }
 
-  await orderModel.findByIdAndUpdate(id, { isDelivered: true }, { new: true });
+  const updatedOrder = await orderModel.findByIdAndUpdate(
+    id,
+    { isDelivered: true },
+    { new: true }
+  );
 
-  res.status(200).json("Order has been successfully delivered");
+  res.status(200).json({
+    message: "Order has been successfully delivered",
+    order: updatedOrder,
+  });
 };
 
 export const getOrderBuyer = async (req: Request, res: Response) => {
@@ -265,12 +305,16 @@ export const setOutForDelivery = async (req: Request, res: Response) => {
     throw new AppError("Id not Provided", 500);
   }
 
-  await orderModel.findByIdAndUpdate(
+  const updatedOrder = await orderModel.findByIdAndUpdate(
     id,
     { isOutForDelivery: true },
     { new: true },
   );
-  res.status(200).json("Order has been set Out for delivery");
+
+  res.status(200).json({
+    message: "Order has been set out for delivery",
+    order: updatedOrder,
+  });
 };
 
 export const viewOrder = async (req: Request, res: Response) => {

@@ -1,0 +1,45 @@
+{
+  "title": "ऑर्डर विवरण",
+  "actions": {
+    "back": "ऑर्डर पर वापस जाएं",
+    "cancel": "ऑर्डर रद्द करें",
+    "confirm": "ऑर्डर की पुष्टि करें"
+  },
+  "notFound": "ऑर्डर नहीं मिला",
+  "labels": {
+    "orderId": "ऑर्डर आईडी",
+    "orderDate": "ऑर्डर की तारीख",
+    "delivery": "डिलीवरी मोड",
+    "total": "कुल ऑर्डर",
+    "buyerName": "खरीदार का नाम",
+    "phone": "फोन नंबर",
+    "address": "डिलीवरी पता",
+    "farmerName": "किसान/विक्रेता का नाम",
+    "location": "स्थान",
+    "itemsTotal": "वस्तुओं का कुल",
+    "deliveryFee": "डिलीवरी शुल्क",
+    "finalTotal": "अंतिम कुल",
+    "paymentStatus": "भुगतान स्थिति",
+    "paymentMethod": "भुगतान विधि"
+  },
+  "sections": {
+    "orderItems": "ऑर्डर की वस्तुएं",
+    "buyerInfo": "खरीदार की जानकारी",
+    "sellerInfo": "विक्रेता की जानकारी",
+    "yourInfo": "आपकी जानकारी",
+    "orderSummary": "ऑर्डर सारांश",
+    "deliveryStatus": "डिलीवरी स्थिति"
+  },
+  "status": {
+    "pending": "लंबित",
+    "confirmed": "पुष्टि की गई",
+    "cancelled": "रद्द किया गया"
+  },
+  "timeline": {
+    "orderPlaced": "ऑर्डर रखा गया",
+    "orderConfirmed": "ऑर्डर की पुष्टि की गई",
+    "outForDelivery": "डिलीवरी के लिए निकल गया",
+    "delivered": "ऑर्डर डिलीवर किया गया",
+    "cancelled": "ऑर्डर रद्द किया गया"
+  }
+}

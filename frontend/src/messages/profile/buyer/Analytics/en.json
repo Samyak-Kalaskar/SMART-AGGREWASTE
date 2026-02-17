@@ -1,0 +1,31 @@
+{
+  "title": "Buyer Analytics Dashboard",
+  "subtitle": "Track your purchases and savings",
+  "metrics": {
+    "totalPurchases": "Total Purchases",
+    "completed": "completed",
+    "totalSpent": "Total Spent",
+    "onWaste": "on waste products",
+    "totalQuantity": "Total Quantity",
+    "purchased": "waste purchased",
+    "savings": "Total Savings",
+    "discount": "saved"
+  },
+  "charts": {
+    "monthlyPurchases": "Monthly Purchases Overview",
+    "wasteType": "Waste Type Distribution",
+    "spendingTrend": "Spending Trend",
+    "quantityTrend": "Quantity Trend"
+  },
+  "status": {
+    "active": "Active Purchases",
+    "activePurchase": "Ongoing purchase orders",
+    "pending": "delivery pending",
+    "completed": "Completed Purchases",
+    "completedPurchase": "Total orders completed",
+    "completion": "completion rate",
+    "avgOrder": "Average Order Value",
+    "averageValue": "per purchase order",
+    "perOrder": "per order"
+  }
+}

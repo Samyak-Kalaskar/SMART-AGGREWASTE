@@ -25,12 +25,18 @@ import {
   Factory,
   TrendingUp,
   Scale,
+  Loader2,
 } from "lucide-react";
 import axios from "axios";
 import { useSearchParams } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useUser } from "@clerk/nextjs";
 import { Waste, WasteType } from "@/components/types/waste";
 import { useGetSingleWasteQuery } from "@/redux/api/wasteApi";
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/redux/features/cartSlice";
+import { CartItem } from "@/components/types/order";
+import { toast } from "sonner";
 
 const categoryMeta: Record<
   WasteType,
@@ -72,8 +78,11 @@ export default function SingleMarketplace() {
   const t = useTranslations("marketplace.Singlemarketplace");
   const [quantity, setQuantity] = useState(1);
   const [isFavorite, setIsFavorite] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const dispatch = useDispatch();
 
   const id = searchParams.get("product");
 
@@ -84,20 +93,81 @@ export default function SingleMarketplace() {
   const { data, isFetching } = useGetSingleWasteQuery(id || "");
 
   const handleAddToCart = () => {
-    if (data) {
-      alert(
-        t("alerts.added", {
-          count: String(quantity),
-          title: data.title[locale],
-        }),
-      );
-    }
+    if (!data) return;
+
+    const cartItem: CartItem = {
+      description: data.description,
+      image: data.imageUrl,
+      maxQuantity: data.quantity,
+      moisture: data.moisture,
+      price: data.price,
+      prodId: data._id,
+      quantity,
+      sellerInfo: {
+        address: data.address,
+        seller: {
+          farmerName: data.seller.name,
+          ...data.seller,
+        },
+      },
+      title: data.title,
+      unit: data.unit,
+      wasteProduct: data.wasteProduct,
+      wasteType: data.wasteType,
+    };
+
+    dispatch(addToCart(cartItem));
+    toast.success(
+      t("alerts.added", {
+        count: String(quantity),
+        title: data.title[locale],
+      }),
+    );
   };
 
-  const handleBuyNow = () => {
-    if (data) {
-      alert(t("alerts.buying", { count: String(quantity) }));
-      // Navigate to checkout page
+  const handleBuyNow = async () => {
+    if (!data) return;
+    if (quantity > data.quantity) {
+      toast.error(t("alerts.insufficientStock"));
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      // Add to cart
+      const cartItem: CartItem = {
+        description: data.description,
+        image: data.imageUrl,
+        maxQuantity: data.quantity,
+        moisture: data.moisture,
+        price: data.price,
+        prodId: data._id,
+        quantity,
+        sellerInfo: {
+          address: data.address,
+          seller: {
+            farmerName: data.seller.name,
+            ...data.seller,
+          },
+        },
+        title: data.title,
+        unit: data.unit,
+        wasteProduct: data.wasteProduct,
+        wasteType: data.wasteType,
+      };
+
+      dispatch(addToCart(cartItem));
+      toast.success(t("alerts.buyNowAdded"));
+
+      // Navigate to checkout
+      setTimeout(() => {
+        router.push("/checkout");
+      }, 500);
+    } catch (error) {
+      console.error("Error in buy now:", error);
+      toast.error("Error processing your request");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -382,18 +452,27 @@ export default function SingleMarketplace() {
                   <Button
                     variant="outline"
                     size="lg"
-                    className="flex-1 h-12 bg-white hover:bg-gray-50 border-gray-300"
+                    className="flex-1 h-12 bg-white hover:bg-gray-50 border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
                     onClick={handleAddToCart}
+                    disabled={isLoading || quantity > data.quantity}
                   >
                     <ShoppingCart className="h-5 w-5 mr-2" />
                     {t("actions.addToCart")}
                   </Button>
                   <Button
                     size="lg"
-                    className="flex-1 h-12 bg-green-600 hover:bg-green-700 text-white"
+                    className="flex-1 h-12 bg-green-600 hover:bg-green-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
                     onClick={handleBuyNow}
+                    disabled={isLoading || quantity > data.quantity}
                   >
-                    {t("actions.buyNow")}
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="h-5 w-5 mr-2 animate-spin" />
+                        {t("actions.processing")}
+                      </>
+                    ) : (
+                      t("actions.buyNow")
+                    )}
                   </Button>
                 </div>
               </>

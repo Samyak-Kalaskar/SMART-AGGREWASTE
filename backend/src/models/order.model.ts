@@ -16,6 +16,7 @@ const OrderSchema = new Schema(
     totalAmount: { type: Number, required: true },
     deliveryMode: { type: String, required: true },
     paymentId: { type: String, required: false },
+    paymentMethod: { type: String, enum: ["UPI", "CASH"], required: false },
     buyerInfo: {
       buyerMobile: { type: String, required: true },
       buyerName: { type: String, required: true },
@@ -38,7 +39,11 @@ const OrderSchema = new Schema(
         quantity: { type: Number, required: true },
         price: { type: Number, required: true },
         unit: { type: String, required: true },
-        description: translatedStringSchema,
+        description: {
+          en: { type: String },
+          hi: { type: String },
+          mr: { type: String },
+        },
         image: { type: String, required: true },
         sellerInfo: {
           seller: {

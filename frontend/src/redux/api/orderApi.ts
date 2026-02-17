@@ -99,7 +99,10 @@ export const orderApi = baseApi.injectEndpoints({
       ],
     }),
 
-    cancelOrder: builder.mutation<void, string>({
+    cancelOrder: builder.mutation<
+      { message: string; order: Order },
+      string
+    >({
       query: (orderId) => ({
         url: `/order/cancel-order/${orderId}`,
         method: "PATCH",
@@ -111,7 +114,10 @@ export const orderApi = baseApi.injectEndpoints({
       ],
     }),
 
-    confirmDelivery: builder.mutation<void, string>({
+    confirmDelivery: builder.mutation<
+      { message: string; order: Order },
+      string
+    >({
       query: (id) => ({
         url: `/order/confirm-delivery/${id}`,
         method: "PATCH",
@@ -119,7 +125,10 @@ export const orderApi = baseApi.injectEndpoints({
       invalidatesTags: (_, __, id) => [{ type: "Order", id }],
     }),
 
-    setOutForDelivery: builder.mutation<void, string>({
+    setOutForDelivery: builder.mutation<
+      { message: string; order: Order },
+      string
+    >({
       query: (id) => ({
         url: `/order/setoutFor-delivered/${id}`,
         method: "PATCH",

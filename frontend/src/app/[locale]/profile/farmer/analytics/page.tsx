@@ -1,8 +1,10 @@
-import React from 'react'
+import FarmerAnalytics from '@/components/page/analytics/FarmerAnalytics'
 
 const page = () => {
   return (
-    <div className='h-screen mx-auto'>This is Evaluation Page\n Developer is sleeping this page is coming</div>
+    <div>
+      <FarmerAnalytics />
+    </div>
   )
 }
 

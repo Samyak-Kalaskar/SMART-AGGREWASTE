@@ -38,11 +38,13 @@ export default getRequestConfig(async ({ requestLocale }) => {
         NegotiationPanel: (await import(`../messages/marketplace/NegotiationPanel/${locale}.json`)).default,
         Singlemarketplace: (await import(`../messages/marketplace/Singlemarketplace/${locale}.json`)).default,
       },
+      checkout: (await import(`../messages/checkout/${locale}.json`)).default,
       profile: {
         buyer: {
           CreateAccount: (await import(`../messages/profile/buyer/CreateAccount/${locale}.json`)).default,
           Negotiation: (await import(`../messages/profile/buyer/Negotiation/${locale}.json`)).default,
           MyPurchases: (await import(`../messages/profile/buyer/MyPurchases/${locale}.json`)).default,
+          Orders: (await import(`../messages/profile/buyer/Orders/${locale}.json`)).default,
           Profile: (await import(`../messages/profile/buyer/Profile/${locale}.json`)).default,
           SinglePurchase: (await import(`../messages/profile/buyer/SinglePurchase/${locale}.json`)).default,
         },
@@ -54,6 +56,9 @@ export default getRequestConfig(async ({ requestLocale }) => {
           Profile: (await import(`../messages/profile/farmer/Profile/${locale}.json`)).default,
           SingleOrder: (await import(`../messages/profile/farmer/SingleOrder/${locale}.json`)).default,
           
+        },
+        order: {
+          ViewOrder: (await import(`../messages/profile/order/ViewOrder/${locale}.json`)).default,
         },
       },
       

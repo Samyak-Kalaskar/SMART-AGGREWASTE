@@ -1,27 +1,32 @@
 {
   "title": "विश्लेषण डैशबोर्ड",
-  "tabs": {
-    "waste": "कचरा रुझान",
-    "usage": "उपयोग विभाजन"
+  "subtitle": "आपके कचरे के प्रबंधन और बिक्री प्रदर्शन को ट्रैक करें",
+  "metrics": {
+    "totalListed": "कुल सूचीबद्ध कचरा",
+    "active": "सक्रिय",
+    "totalQuantity": "कुल मात्रा",
+    "wasteProcessed": "संसाधित कचरा",
+    "totalEarnings": "कुल कमाई",
+    "fromSales": "बिक्रय से",
+    "negotiations": "बातचीत",
+    "pending": "लंबित",
+    "accepted": "स्वीकृत"
   },
-  "waste": {
-    "title": "कचरा उत्पादन प्रवृत्तियाँ"
+  "charts": {
+    "monthlySales": "मासिक बिक्री अवलोकन",
+    "wasteType": "कचरे की प्रकृति का वितरण",
+    "earningsTrend": "कमाई की प्रवृत्ति",
+    "quantityTrend": "मात्रा की प्रवृत्ति"
   },
-  "series": {
-    "crop": "फसल अवशेष",
-    "vegetables": "सब्जियाँ",
-    "fruits": "फल"
-  },
-  "usage": {
-    "title": "कचरा उपयोग का विभाजन",
-    "compost": "कम्पोस्ट",
-    "biogas": "बायोगैस",
-    "animalFeed": "पशु आहार",
-    "sold": "बिका हुआ"
-  },
-  "stats": {
-    "totalWaste": "कुल प्रबंधित कचरा",
-    "productsSold": "बिके हुए उत्पाद",
-    "biogasProduced": "उत्पादित बायोगैस"
+  "status": {
+    "active": "सक्रिय सूचियाँ",
+    "activeListing": "वर्तमान में सक्रिय कचरे की सूचियाँ",
+    "available": "बिक्रय के लिए उपलब्ध",
+    "sold": "बिक्रीत सूचियाँ",
+    "soldListing": "कुल बिका हुआ कचरा",
+    "revenue": "कुल राजस्व",
+    "pending": "लंबित बातचीत",
+    "pendingNegotiation": "प्रतिक्रिया की प्रतीक्षमें सक्रिय बातचीत",
+    "acceptanceRate": "स्वीकृति दर"
   }
 }

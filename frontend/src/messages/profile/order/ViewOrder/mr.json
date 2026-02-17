@@ -1,0 +1,45 @@
+{
+  "title": "ऑर्डर तपशील",
+  "actions": {
+    "back": "ऑर्डरकडे परत जा",
+    "cancel": "ऑर्डर रद्द करा",
+    "confirm": "ऑर्डर पुष्टी करा"
+  },
+  "notFound": "ऑर्डर सापडला नाही",
+  "labels": {
+    "orderId": "ऑर्डर आयडी",
+    "orderDate": "ऑर्डरचा दिनांक",
+    "delivery": "डिलिव्हरी मोड",
+    "total": "एकूण ऑर्डर",
+    "buyerName": "खरेदीदारचे नाव",
+    "phone": "फोन नंबर",
+    "address": "डिलिव्हरी पता",
+    "farmerName": "शेतकरी/विक्रेता नाव",
+    "location": "स्थान",
+    "itemsTotal": "वस्तूंचा कुल",
+    "deliveryFee": "डिलिव्हरी शुल्क",
+    "finalTotal": "अंतिम एकूण",
+    "paymentStatus": "पेमेंट स्थिति",
+    "paymentMethod": "पेमेंट पद्धत"
+  },
+  "sections": {
+    "orderItems": "ऑर्डरच्या वस्तू",
+    "buyerInfo": "खरेदीदारची माहिती",
+    "sellerInfo": "विक्रेता माहिती",
+    "yourInfo": "आपली माहिती",
+    "orderSummary": "ऑर्डर सारांश",
+    "deliveryStatus": "डिलिव्हरी स्थिति"
+  },
+  "status": {
+    "pending": "प्रलंबित",
+    "confirmed": "पुष्टी केली",
+    "cancelled": "रद्द केली"
+  },
+  "timeline": {
+    "orderPlaced": "ऑर्डर ठेवला गेला",
+    "orderConfirmed": "ऑर्डर पुष्टी केली",
+    "outForDelivery": "डिलिव्हरीसाठी बाहेर गेले",
+    "delivered": "ऑर्डर डिलीव्हर केले",
+    "cancelled": "ऑर्डर रद्द केला"
+  }
+}

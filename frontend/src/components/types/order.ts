@@ -70,6 +70,7 @@ export interface Order {
   isOutForDelivery?: boolean;
 
   paymentId?: string;
+  paymentMethod?: "UPI" | "CASH";
 
   createdAt: string;
   updatedAt?: string;

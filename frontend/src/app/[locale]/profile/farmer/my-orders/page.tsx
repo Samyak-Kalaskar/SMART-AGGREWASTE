@@ -1,9 +1,5 @@
-import React from 'react'
+import FarmerOrders from "@/components/page/Order/Farmer";
 
-const page = () => {
-  return (
-    <div>page</div>
-  )
+export default function MyOrdersPage() {
+  return <FarmerOrders />;
 }
-
-export default page

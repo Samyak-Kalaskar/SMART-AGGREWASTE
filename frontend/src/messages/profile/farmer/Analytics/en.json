@@ -1,27 +1,32 @@
 {
   "title": "Analytics Dashboard",
-  "tabs": {
-    "waste": "Waste Trends",
-    "usage": "Usage Breakdown"
+  "subtitle": "Track your waste management and sales performance",
+  "metrics": {
+    "totalListed": "Total Waste Listed",
+    "active": "active",
+    "totalQuantity": "Total Quantity",
+    "wasteProcessed": "waste processed",
+    "totalEarnings": "Total Earnings",
+    "fromSales": "from sales",
+    "negotiations": "Negotiations",
+    "pending": "pending",
+    "accepted": "accepted"
   },
-  "waste": {
-    "title": "Waste Generation Trends"
+  "charts": {
+    "monthlySales": "Monthly Sales Overview",
+    "wasteType": "Waste Type Distribution",
+    "earningsTrend": "Earnings Trend",
+    "quantityTrend": "Quantity Trend"
   },
-  "series": {
-    "crop": "Crop Residues",
-    "vegetables": "Vegetables",
-    "fruits": "Fruits"
-  },
-  "usage": {
-    "title": "Waste Usage Breakdown",
-    "compost": "Compost",
-    "biogas": "Biogas",
-    "animalFeed": "Animal Feed",
-    "sold": "Sold"
-  },
-  "stats": {
-    "totalWaste": "Total Waste Managed",
-    "productsSold": "Products Sold",
-    "biogasProduced": "Biogas Produced"
+  "status": {
+    "active": "Active Listings",
+    "activeListing": "Currently active waste listings",
+    "available": "available for sale",
+    "sold": "Sold Listings",
+    "soldListing": "Total waste sold",
+    "revenue": "total revenue",
+    "pending": "Pending Negotiations",
+    "pendingNegotiation": "Active negotiations awaiting response",
+    "acceptanceRate": "acceptance rate"
   }
 }

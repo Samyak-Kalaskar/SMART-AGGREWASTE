@@ -1,27 +1,32 @@
 {
   "title": "विश्लेषण डॅशबोर्ड",
-  "tabs": {
-    "waste": "कचरा ट्रेंड",
-    "usage": "वापर विभाजन"
+  "subtitle": "आपल्या कचरे व्यवस्थापन आणि विक्री कार्यप्रदर्शन ट्रॅक करा",
+  "metrics": {
+    "totalListed": "एकूण सूचीबद्ध कचरा",
+    "active": "सक्रिय",
+    "totalQuantity": "एकूण प्रमाण",
+    "wasteProcessed": "प्रक्रिया केलेले कचरे",
+    "totalEarnings": "एकूण कमाई",
+    "fromSales": "विक्रीतून",
+    "negotiations": "वाटाघाटी",
+    "pending": "प्रलंबित",
+    "accepted": "स्वीकृत"
   },
-  "waste": {
-    "title": "कचरा निर्मितीचे ट्रेंड"
+  "charts": {
+    "monthlySales": "मासिक विक्री विहंगावलोकन",
+    "wasteType": "कचरा प्रकार वितरण",
+    "earningsTrend": "कमाई ट्रेंड",
+    "quantityTrend": "प्रमाण ट्रेंड"
   },
-  "series": {
-    "crop": "पिकांचे अवशेष",
-    "vegetables": "भाज्या",
-    "fruits": "फळे"
-  },
-  "usage": {
-    "title": "कचरा वापर विभाजन",
-    "compost": "कम्पोस्ट",
-    "biogas": "बायोगॅस",
-    "animalFeed": "प्राणी अन्न",
-    "sold": "विक्री"
-  },
-  "stats": {
-    "totalWaste": "एकूण व्यवस्थापित कचरा",
-    "productsSold": "विकलेली उत्पादने",
-    "biogasProduced": "उत्पन्न बायोगॅस"
+  "status": {
+    "active": "सक्रिय यादी",
+    "activeListing": "सध्या सक्रिय कचरा यादी",
+    "available": "विक्रयासाठी उपलब्ध",
+    "sold": "विक्रीत यादी",
+    "soldListing": "एकूण विकलेले कचरे",
+    "revenue": "एकूण महसूल",
+    "pending": "प्रलंबित वाटाघाटी",
+    "pendingNegotiation": "प्रतिक्रियाची प्रतीक्षा करणार्या सक्रिय वाटाघाटी",
+    "acceptanceRate": "स्वीकृती दर"
   }
 }
